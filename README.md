@@ -1,57 +1,52 @@
-# Voxel Builder — AEVI Dev Contest 2026
+# Voxel Builder
 
-Demo técnica de un entorno de construcción por bloques (estilo Minecraft) desarrollada en
-**Unity 6 (6000.3) + URP** para el ejercicio de programación del *AEVI Dev Contest 2026*.
-Todo el código es C# propio: sin assets externos ni paquetes adicionales.
+**National winner in the Programming category, AEVI Dev Contest 2026.**
 
-**[⬇ Descargar ejecutable para Windows](../../releases/latest)**
+[Leer en español](README.es.md)
 
-| Colocar y eliminar bloques | Generación procedural del terreno |
+A Minecraft-style block building demo made with Unity 6 and URP for the contest's programming challenge. All the code is original C#, with no external assets or extra packages.
+
+**[Download for Windows](../../releases/latest)**
+
+| Placing and removing blocks | Procedural terrain generation |
 |:---:|:---:|
-| ![Colocar y eliminar bloques](media/colocar-eliminar.gif) | ![Generación procedural del terreno](media/generacion-terreno.gif) |
+| ![Placing and removing blocks](media/colocar-eliminar.gif) | ![Procedural terrain generation](media/generacion-terreno.gif) |
 
-## Características
+## How it works
 
-- **Mundo procedural** generado con ruido Perlin por octavas y semilla reproducible.
-- **Chunks de 16×16×16** con datos en un `byte[]` plano e indexado en un `Dictionary<Vector3Int, Chunk>`.
-- **Mesh building con culled faces**: un único `Mesh` + `MeshCollider` por chunk, sin `GameObject` por bloque.
-- **Reconstrucción diferida** de chunks *dirty* repartida entre frames, incluida la costura con chunks vecinos.
-- **Chunk streaming** alrededor del jugador con radio ajustable en caliente.
-- **Colocar / eliminar bloques** en tiempo real mediante raycast, con resaltado del bloque apuntado.
-- **Guardar y cargar** el estado del mundo en disco.
-- Controlador en primera persona con `CharacterController` y el nuevo Input System.
+- The terrain comes from several octaves of Perlin noise, and the same seed always gives the same world.
+- The world is split into 16×16×16 chunks. Each one stores its blocks in a flat `byte[]` and lives in a `Dictionary<Vector3Int, Chunk>`.
+- Hidden faces are culled, so each chunk is a single `Mesh` and `MeshCollider`. There is no `GameObject` per block.
+- Modified chunks are rebuilt over several frames, including the seams with their neighbours.
+- Chunks load and unload around the player, and you can change the radius while playing.
+- Blocks are placed and removed with a raycast that highlights the one you are aiming at.
+- The world can be saved to disk and loaded back.
 
-## Controles
+## Controls
 
-| Acción | Tecla |
+| Action | Input |
 |---|---|
-| Moverse / saltar | WASD / Espacio |
-| Eliminar bloque | Clic izquierdo |
-| Colocar bloque | Clic derecho |
-| Seleccionar bloque | 1–7 / rueda del ratón |
-| Regenerar mundo (nueva semilla) | R |
-| Guardar / cargar mundo | F5 / F9 |
-| Menú de pausa / liberar cursor | Escape |
+| Move / jump | WASD / Space |
+| Remove block | Left click |
+| Place block | Right click |
+| Select block | 1 to 7 / mouse wheel |
+| New world (new seed) | R |
+| Save / load world | F5 / F9 |
+| Pause menu / release cursor | Escape |
 
-## Estructura del código
+## Code structure
 
 ```
 Assets/Scripts/
-  World/       Modelo de datos: BlockType, BlockDatabase, Chunk, World, ChunkMeshBuilder, WorldSerializer
+  World/       Data model: BlockType, BlockDatabase, Chunk, World, ChunkMeshBuilder, WorldSerializer
   Generation/  TerrainGenerator, NoiseUtils
   Player/      PlayerController, BlockInteractor, BlockHighlightRenderer
-  UI/          Hotbar, Crosshair, menú de pausa
+  UI/          Hotbar, Crosshair, pause menu
   Core/        GameBootstrap, ChunkStreamer, WorldRenderer
 ```
 
-## Cómo ejecutarlo
+## Running it
 
-### Ejecutable (Windows)
+**Windows build:** download `VoxelBuilder-Windows.zip` from the [latest release](../../releases/latest), unzip it and run `AEVI Dev Contest 26.exe`.
 
-1. Descarga `VoxelBuilder-Windows.zip` desde la [última release](../../releases/latest).
-2. Descomprímelo y ejecuta `AEVI Dev Contest 26.exe`.
-
-### Desde el código fuente
-
-1. Clona el repositorio y ábrelo con **Unity 6000.3.6f1** (o compatible).
-2. Abre `Assets/Scenes/SampleScene.unity` y pulsa *Play*.
+**From source:** clone the repo, open it with Unity 6000.3.6f1 or a compatible version, open `Assets/Scenes/SampleScene.unity` and press Play.
